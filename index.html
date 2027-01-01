@@ -147,11 +147,16 @@ async function startLiveVoice(){
  const modal=document.getElementById('liveVoiceModal'),status=document.getElementById('liveVoiceStatus'),button=document.getElementById('liveVoiceButton');
  modal.style.display='flex';document.body.style.overflow='hidden';status.textContent='Güvenli bağlantı hazırlanıyor…';button.disabled=true;
  try{
-  const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'live-session'})});
-  const data=await response.json();
-  if(!response.ok||!data.interactionId||!data.authToken)throw new Error(data.details?.error?.message||data.error||'Canlı oturum açılamadı. HTTP '+response.status);
+  // Önce mikrofon iznini al: izin verilmezse Google'da boşuna canlı oturum oluşturma.
   status.textContent='Mikrofon izni bekleniyor…';
   liveVoiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+  status.textContent='Güvenli bağlantı hazırlanıyor…';
+  const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'live-session'})});
+  const data=await response.json();
+  if(!response.ok||!data.interactionId||!data.authToken){
+   if(response.status===429)throw new Error('Google sesli kullanım kotası dolu. Kota yenilendiğinde tekrar deneyebilirsin.');
+   throw new Error(data.details?.error?.message||data.error||'Canlı oturum açılamadı. HTTP '+response.status);
+  }
   status.textContent='Ses bağlantısı kuruluyor…';
   const {GoogleGenAI,InteractionWebRTCTransport}=await import('https://esm.sh/@google/genai@3.7.0');
   const ai=new GoogleGenAI({apiKey:data.authToken,apiVersion:'v1beta'});
