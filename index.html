@@ -88,7 +88,8 @@ function changeMindoraAvatar(choice){
  const name={mira:'Mira',lina:'Lina',aras:'Aras',deniz:'Deniz'}[choice]||'Mira';
  document.querySelector('#liveVoiceModal h2').textContent='MINDORA · '+name;
 }
-\nlet liveVoiceSession=null,liveVoiceStream=null,liveVoiceTransport=null,liveVoiceBusy=false;
+
+let liveVoiceSession=null,liveVoiceStream=null,liveVoiceTransport=null,liveVoiceBusy=false;
 async function startLiveVoice(){
  if(liveVoiceBusy||liveVoiceSession)return;
  if(!navigator.mediaDevices?.getUserMedia){notify('Bu tarayıcı mikrofon erişimini desteklemiyor.');return}
