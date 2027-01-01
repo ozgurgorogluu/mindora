@@ -17,10 +17,10 @@
 .send:disabled{opacity:.5;cursor:wait;filter:grayscale(.3)}
 .composer textarea:disabled{opacity:.65}
 /* Composer sabit alt çubuk */
-#home{padding-bottom:112px}
+#home{padding-bottom:0}
 #home .composer{position:fixed;z-index:25;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(850px,calc(100% - 30px));margin:0;background:rgba(16,14,36,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 24px #8e5cff35,0 10px 35px #0009}
-#home .bottomhint{padding-bottom:4px}
-@media(max-width:700px){#home{padding-bottom:calc(105px + env(safe-area-inset-bottom))}#home .composer{bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 24px)}}
+#home .bottomhint{display:none}
+@media(max-width:700px){#home{padding-bottom:0}#home .composer{bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 24px)}}
 </style></head><body><div class="drawer-shade" onclick="toggleSidebar(false)"></div><aside class="drawer"><div class="drawer-head"><div class="drawer-title">✦ MINDORA</div><button class="drawer-close" onclick="toggleSidebar(false)">×</button></div><button class="drawer-new" onclick="newChat();toggleSidebar(false)">＋ Yeni sohbet</button><div class="drawer-label">SON SOHBETLER</div><div id="historyList" class="history-list"></div><div class="drawer-foot"><button onclick="deleteCurrent()">Bu sohbeti sil</button></div></aside><div class="wrap">
 <header class="header"><div class="headleft"><button class="menu-toggle" aria-label="Menüyü aç" onclick="toggleSidebar()">☰</button><div class="logo">✦ MINDORA<small>YOUR AI UNIVERSE</small></div></div><div class="right"><span class="plan">✧ Ücretsiz plan</span><div class="avatar">M</div></div></header>
 <nav class="nav"><button class="active" data-id="home" onclick="go('home',this)">⌂ Ana sayfa</button><button data-id="explore" onclick="go('explore',this)">✧ Keşfet</button><button data-id="tools" onclick="go('tools',this)">▦ AI Araçları</button></nav>
