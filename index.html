@@ -34,40 +34,35 @@
 <section class="view" id="explore"><div class="pagehead"><h1 class="shine">Keşfet</h1><div class="desc">Merak ettiğin her şey için yeni bir başlangıç.</div></div><div class="content tools"><button class="tool" onclick="prefill('Bana 5 yaratıcı fikir ver.')"><span class="ico">✧</span><b>Günün ilhamı</b><small>Yeni fikirlerle başla</small></button><button class="tool" onclick="prefill('Bana bir öğrenme rotası hazırla.')"><span class="ico">⌖</span><b>Öğrenme rotası</b><small>Kendine yeni bir yol çiz</small></button><button class="tool" onclick="prefill('Bir girişim fikrini iş planına dönüştür.')"><span class="ico">🚀</span><b>Girişim alanı</b><small>Fikrini projeye dönüştür</small></button><button class="tool" onclick="prefill('Etkileyici bir hikâye başlangıcı yaz.')"><span class="ico">✎</span><b>Yaratıcı yazı</b><small>Yeni dünyalar kur</small></button><button class="tool" onclick="prefill('Bu hafta için çalışma programı hazırla.')"><span class="ico">◎</span><b>Hedef planı</b><small>Odaklan ve ilerle</small></button><button class="tool" onclick="prefill('Bu konu için araştırma soruları hazırla: ')"><span class="ico">⌕</span><b>Araştırma fikirleri</b><small>Merak ettiğini derinleştir</small></button></div></section>
 <section class="view" id="tools"><div class="pagehead"><h1 class="shine">AI Araçları</h1><div class="desc">Tüm üretim araçların tek bir yerde.</div></div><div class="content tools"><button class="tool" onclick="startImage()"><span class="ico">🎨</span><b>Görsel oluştur</b><small>Görsel fikirleri ve promptlar</small></button><button class="tool" onclick="notify('Sesli sohbet bağlantısı henüz eklenmedi.')"><span class="ico">♫</span><b>Sesli sohbet</b><small>Sesli konuşma deneyimi</small></button><button class="tool" onclick="notify('Video aracı bağlantısı henüz eklenmedi.')"><span class="ico">▶</span><b>Video stüdyosu</b><small>Video fikirleri ve senaryo</small></button><button class="tool" onclick="notify('Dosya yükleme ve PDF analizi henüz eklenmedi.')"><span class="ico">▤</span><b>PDF & dosya</b><small>Belgelerini analiz et</small></button><button class="tool" onclick="prefill('Şu konu hakkında araştırma planı hazırla: ')"><span class="ico">⌕</span><b>Web araştırması</b><small>Konuları araştır ve özetle</small></button><button class="tool" onclick="prefill('Şu kodu incele ve düzelt: ')"><span class="ico">⌘</span><b>Kod asistanı</b><small>Kod yaz ve hataları düzelt</small></button><button class="tool" onclick="prefill('Şu metni doğal şekilde çevir: ')"><span class="ico">⇄</span><b>Çeviri</b><small>Metinleri farklı dillere aktar</small></button><button class="tool" onclick="prefill('Bu metni özetle: ')"><span class="ico">≋</span><b>Özetleyici</b><small>Uzun içerikleri kısalt</small></button><button class="tool" onclick="prefill('Bir sunum için başlıklar ve akış hazırla: ')"><span class="ico">▧</span><b>Sunum yardımcısı</b><small>Sunum içeriği oluştur</small></button></div><div id="toolnotice" class="notice content"></div></section>
 </div><div id="liveVoiceModal" style="display:none;position:fixed;inset:0;z-index:1000;background:#070615f5;backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:24px"><div style="width:min(420px,100%);text-align:center;background:linear-gradient(150deg,#21163f,#10142d);border:1px solid #a77bff66;border-radius:28px;padding:30px 22px;box-shadow:0 20px 80px #0009"><div style="font-size:42px;margin-bottom:14px">✦</div><h2 style="margin:0 0 8px;font-size:23px">MINDORA Canlı</h2><p id="liveVoiceStatus" style="color:#c9b9ed;margin:0 0 28px">Bağlantı hazırlanıyor…</p><div class="mindora-avatar-wrap"><div id="mindoraAvatar" class="mindora-avatar" data-avatar="mira">
-<svg viewBox="0 0 96 120" role="img" aria-label="MINDORA piksel yüz avatarı" shape-rendering="crispEdges">
-<rect width="96" height="120" fill="#17152f"/>
-<rect x="8" y="9" width="80" height="102" fill="#242044"/>
-<rect x="16" y="17" width="64" height="76" fill="#322a50"/>
-<!-- omuzlar ve boyun -->
-<rect x="28" y="88" width="40" height="13" fill="#d9a18f"/><rect x="18" y="101" width="60" height="19" fill="#8172c8"/><rect x="10" y="111" width="76" height="9" fill="#aa8cf2"/>
-<!-- saç arkası -->
-<rect x="20" y="20" width="56" height="62" fill="#211b30"/><rect x="15" y="34" width="10" height="44" fill="#211b30"/><rect x="71" y="34" width="10" height="44" fill="#211b30"/>
-<!-- yüz -->
-<rect x="25" y="25" width="46" height="57" fill="#efc2a8"/><rect x="21" y="36" width="4" height="32" fill="#d99f8c"/><rect x="71" y="36" width="4" height="32" fill="#d99f8c"/>
-<!-- saç perçem -->
-<rect x="21" y="20" width="54" height="12" fill="#211b30"/><rect x="21" y="28" width="12" height="12" fill="#211b30"/><rect x="33" y="32" width="12" height="5" fill="#211b30"/><rect x="57" y="28" width="14" height="9" fill="#211b30"/>
-<!-- kaş ve gözler -->
-<g class="pixel-brows" fill="#49303a"><rect x="30" y="43" width="13" height="3"/><rect x="54" y="43" width="13" height="3"/></g>
-<g class="pixel-eyes"><rect x="32" y="48" width="9" height="7" fill="#fff0df"/><rect x="55" y="48" width="9" height="7" fill="#fff0df"/><rect x="35" y="49" width="4" height="6" fill="#39465a"/><rect x="58" y="49" width="4" height="6" fill="#39465a"/><rect x="36" y="49" width="2" height="2" fill="#fff"/></g>
-<g class="pixel-blink"><rect x="31" y="50" width="11" height="3" fill="#49303a"/><rect x="54" y="50" width="11" height="3" fill="#49303a"/></g>
-<!-- burun, yanak, ağız -->
-<rect x="46" y="56" width="4" height="8" fill="#d99b87"/><rect x="42" y="63" width="12" height="3" fill="#e9a89a"/>
-<g class="pixel-cheeks"><rect x="27" y="59" width="8" height="4" fill="#ed8e9d" opacity=".55"/><rect x="61" y="59" width="8" height="4" fill="#ed8e9d" opacity=".55"/></g>
-<g id="avatarMouth"><rect x="41" y="70" width="14" height="3" fill="#873e59"/><rect x="44" y="73" width="8" height="2" fill="#873e59"/></g>
-<!-- ışık pikselleri -->
-<rect x="13" y="13" width="2" height="2" fill="#a88bff"/><rect x="81" y="21" width="2" height="2" fill="#66dfff"/><rect x="12" y="88" width="2" height="2" fill="#ff7bd7"/>
+<svg viewBox="0 0 230 280" role="img" aria-label="MINDORA çılgın bilim insanı çizgi karakteri">
+<defs><linearGradient id="labBg" x2="1" y2="1"><stop stop-color="#211b49"/><stop offset="1" stop-color="#10172d"/></linearGradient><linearGradient id="hairBlue" x2="0.8" y2="1"><stop stop-color="#a7f3ff"/><stop offset=".5" stop-color="#42c9ed"/><stop offset="1" stop-color="#2473b8"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aebbd2"/></linearGradient></defs>
+<rect width="230" height="280" fill="url(#labBg)"/><circle cx="184" cy="48" r="29" fill="#7858df" opacity=".2"/><circle cx="38" cy="202" r="40" fill="#32d9ef" opacity=".1"/>
+<path d="M28 280 Q30 224 77 214 L151 214 Q202 225 207 280Z" fill="url(#coat)" stroke="#d8e6ff" stroke-width="3"/>
+<path d="M95 203 L133 203 L143 235 L113 258 L84 235Z" fill="#e8ad8d"/>
+<path d="M65 224 L93 214 L113 250 L133 214 L163 224 L181 280 L48 280Z" fill="#f5f7ff" stroke="#a9b9d3" stroke-width="3"/>
+<path d="M103 242 L113 254 L123 242 L132 280 L94 280Z" fill="#6554b8"/><path d="M75 229 L93 218 L107 244 L90 257Z M151 229 L133 218 L119 244 L136 257Z" fill="#d7e1f4"/>
+<path d="M59 84 Q45 49 72 34 Q91 9 121 23 Q155 8 172 42 Q193 57 177 103 L170 171 Q161 211 115 218 Q69 209 59 169Z" fill="#26344d"/>
+<path d="M59 96 Q42 78 57 57 L42 43 Q72 39 77 16 Q91 35 105 9 Q113 34 132 14 Q140 38 164 28 Q162 49 190 53 L171 91Z" fill="url(#hairBlue)" stroke="#b2f6ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 95 Q67 65 113 61 Q161 62 171 98 L164 169 Q155 202 116 207 Q76 202 66 168Z" fill="#f0bd9b" stroke="#d88e79" stroke-width="3"/>
+<path d="M63 111 Q48 92 66 76 L85 66 L91 94 Q79 91 74 111Z M151 91 L166 69 L178 88 L168 116Z" fill="#48c9e9" stroke="#b2f6ff" stroke-width="2"/>
+<path class="toon-brows" d="M77 117 Q91 103 105 115 M128 115 Q145 101 158 116" fill="none" stroke="#45506b" stroke-width="7" stroke-linecap="round"/>
+<g class="toon-eyes"><ellipse cx="94" cy="132" rx="13" ry="16" fill="#fff"/><ellipse cx="143" cy="132" rx="13" ry="16" fill="#fff"/><ellipse cx="97" cy="134" rx="6" ry="9" fill="#43a9b8"/><ellipse cx="140" cy="134" rx="6" ry="9" fill="#43a9b8"/><circle cx="99" cy="130" r="2.5" fill="#fff"/><circle cx="142" cy="130" r="2.5" fill="#fff"/></g>
+<path d="M116 135 Q105 158 119 160 Q128 160 128 154" fill="none" stroke="#c77f6d" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="78" cy="157" rx="10" ry="5" fill="#ef8f91" opacity=".45"/><ellipse cx="158" cy="157" rx="10" ry="5" fill="#ef8f91" opacity=".45"/>
+<g id="avatarMouth"><path d="M99 176 Q116 183 136 175 Q132 194 116 194 Q102 192 99 176Z" fill="#783d53"/><path d="M105 179 Q117 183 131 179" stroke="#fff0e9" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M57 101 Q44 128 57 151 M173 101 Q187 127 174 151" fill="none" stroke="#49d3f0" stroke-width="5" stroke-linecap="round"/>
+<path d="M38 258 L61 247 L74 280 M190 258 L165 247 L153 280" fill="none" stroke="#a9b9d3" stroke-width="3"/>
+<circle cx="28" cy="34" r="3" fill="#a78bfa"/><circle cx="201" cy="190" r="4" fill="#54dff2"/>
 </svg></div><div class="avatar-glow"></div></div><label class="avatar-choice-label" for="avatarChoice">MINDORA'nın yüzü</label><select id="avatarChoice" class="avatar-choice" onchange="changeMindoraAvatar(this.value)"><option value="mira">Mira · Kadın</option><option value="lina">Lina · Kadın</option><option value="aras">Aras · Erkek</option><option value="deniz">Deniz · Nötr</option></select><audio id="liveVoiceAudio" autoplay playsinline></audio><button onclick="stopLiveVoice()" style="width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(90deg,#9d4de2,#5268d9);color:white;font-weight:700;font-size:16px">Görüşmeyi bitir</button><small style="display:block;color:#8f89aa;margin-top:14px">Mikrofon açıkken konuşabilirsin. İstediğin an sözünü kesebilirsin.</small></div></div><style>
 .mindora-avatar-wrap{position:relative;width:250px;height:290px;margin:0 auto 16px;display:grid;place-items:center;perspective:900px}
 .mindora-avatar{position:relative;z-index:1;width:230px;height:280px;border-radius:30px;overflow:hidden;border:1px solid #c5a6ff88;box-shadow:0 18px 55px #050414aa,0 0 38px #9c62ff66;animation:avatarFloat 4.5s ease-in-out infinite;transform-style:preserve-3d}
-.mindora-avatar svg{width:100%;height:100%;display:block;image-rendering:pixelated;shape-rendering:crispEdges;filter:saturate(1.04)}
+.mindora-avatar svg{width:100%;height:100%;display:block;filter:saturate(1.08)}
 #avatarMouth{transform-box:fill-box;transform-origin:center;transition:transform .08s}
 .mindora-avatar.speaking #avatarMouth{animation:avatarTalk .16s steps(2,end) infinite alternate}
-.mindora-avatar.speaking .pixel-cheeks{opacity:1;filter:brightness(1.3)}
-.pixel-blink{opacity:0;transform-origin:center}.mindora-avatar:not(.speaking) .pixel-eyes{animation:pixelBlink 5s steps(1,end) infinite}.mindora-avatar[data-avatar="aras"] .pixel-brows{transform:translateY(1px)}
-.mindora-avatar[data-avatar="lina"] .pixel-cheeks{opacity:.9}.mindora-avatar[data-avatar="deniz"] .pixel-brows{opacity:.65}
+.mindora-avatar:not(.speaking) .toon-eyes{animation:toonBlink 5s steps(1,end) infinite}.mindora-avatar.speaking .toon-brows{animation:browTalk .45s ease-in-out infinite alternate}
 .mindora-avatar.speaking{box-shadow:0 18px 55px #050414aa,0 0 48px #b46cffaa}
 @keyframes avatarTalk{from{transform:scaleY(.65)}to{transform:scaleY(2.7)}}
-@keyframes pixelBlink{0%,94%,100%{opacity:0}95%,97%{opacity:1}}
+@keyframes toonBlink{0%,92%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.08)}}@keyframes browTalk{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .avatar-glow{position:absolute;inset:18px;border-radius:50%;background:#9c62ff55;filter:blur(34px)}
 .avatar-choice-label{display:block;color:#aaa1c9;font-size:12px;margin:0 0 7px}
 .avatar-choice{appearance:none;min-width:190px;padding:11px 38px 11px 14px;border:1px solid #a77bff77;border-radius:13px;background:#17132f;color:#f7efff;font:inherit;text-align:center;margin:0 auto 23px;display:block}
