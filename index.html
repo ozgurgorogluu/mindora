@@ -16,6 +16,9 @@
 .msg-error{border-color:#ff78bd66!important;background:#2a142d!important}
 .send:disabled{opacity:.5;cursor:wait;filter:grayscale(.3)}
 .composer textarea:disabled{opacity:.65}
+/* Sohbet mesaj alanı yazma kutusuna kadar uzansın */
+#home .chat{height:calc(100dvh - 220px);max-height:none;min-height:180px;overflow-y:auto;margin:0;padding:14px 3px 12px;overscroll-behavior:contain}
+@media(max-width:700px){#home .chat{height:calc(100dvh - 205px);min-height:220px}}
 /* Composer sabit alt çubuk */
 #home{padding-bottom:0}
 #home .composer{position:fixed;z-index:25;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(850px,calc(100% - 30px));margin:0;background:rgba(16,14,36,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 24px #8e5cff35,0 10px 35px #0009}
